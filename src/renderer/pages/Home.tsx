@@ -7,7 +7,7 @@ import { eloToRank } from '@core/rank'
 import { PlayerHead } from '../components/PlayerHead'
 import { RankBadge } from '../components/RankBadge'
 import { DonorBadge } from '../components/DonorBadge'
-import { RankedCard, RsgCard, ZsgCard } from '../components/ModeCards'
+import { RankedCard, RsgCard, TeamsCard, ZsgCard } from '../components/ModeCards'
 import { EloChart } from '../components/EloChart'
 import { MatchFeed } from '../components/MatchFeed'
 import { Leaderboard } from '../components/Leaderboard'
@@ -25,10 +25,11 @@ export function Home() {
     <div className="mx-auto max-w-[1120px] space-y-3 px-5 py-3">
       <HomeHero uuid={profile.uuid} name={profile.name} />
 
-      <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(270px,1fr))]">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <RankedCard uuid={profile.uuid} />
         <RsgCard name={pacemanName} />
         <ZsgCard />
+        <TeamsCard uuid={profile.uuid} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">

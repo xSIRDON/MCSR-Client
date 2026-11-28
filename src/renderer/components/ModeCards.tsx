@@ -152,6 +152,59 @@ export function ZsgCard() {
   )
 }
 
+const TEAMS_COLOR = '#8b7bf5'
+
+export function TeamsCard({ uuid }: { uuid: string }) {
+  const { data: user } = useQuery({
+    queryKey: ['teams-user', uuid],
+    queryFn: () => window.mcsr.teams.user(uuid),
+    staleTime: 60_000
+  })
+  const { statuses, progress, launch } = useInstances()
+  const status = statuses.teams
+  const prog = progress.teams
+  const busy = isBusy(status.state)
+
+  const placing = user?.placement ?? null
+  const label = placing ? 'Placements' : 'Teams Elo'
+  const value: ReactNode = placing ? `${placing.played}/${placing.required}` : (user?.eloRate ?? '—')
+
+  return (
+    <ModeShell glow={TEAMS_COLOR}>
+      <header className="relative flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <ModeBadge mode="teams" />
+          <div className="min-w-0">
+            <div className="font-display text-lg leading-none tracking-wide" style={{ color: TEAMS_COLOR }}>
+              TEAMS
+            </div>
+            <div className="mt-1 truncate text-[10px] text-faint">Swap · Co-op Race</div>
+          </div>
+        </div>
+        {user && !placing && user.eloRank != null ? (
+          <span
+            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium tnum"
+            style={{ color: TEAMS_COLOR, background: 'rgba(139,123,245,.12)', border: '1px solid rgba(139,123,245,.3)' }}
+          >
+            #{user.eloRank}
+          </span>
+        ) : (
+          <StatusPill live={false} />
+        )}
+      </header>
+
+      <Hero label={label} value={value} color={TEAMS_COLOR} />
+
+      <PlayButton
+        busy={busy}
+        progress={prog}
+        label={launchLabel(status.state, 'PLAY TEAMS')}
+        onClick={() => void launch('teams')}
+      />
+    </ModeShell>
+  )
+}
+
 const BUSY_LABEL: Record<string, string> = {
   running: 'PLAYING',
   launching: 'LAUNCHING…',
