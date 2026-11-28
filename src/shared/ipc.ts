@@ -33,6 +33,14 @@ export interface DataMoveProgress {
   totalFiles: number
 }
 
+export interface TeamsUser {
+  eloRate: number | null
+  eloRank: number | null
+  wins: number
+  losses: number
+  placement: { played: number; required: number } | null
+}
+
 export interface DataMoveResult {
   path: string
   leftover: string | null
@@ -100,6 +108,7 @@ export const IPC = {
   dataLocation: 'data:location',
   dataMove: 'data:move',
   dataMoveProgress: 'data:moveProgress',
+  teamsUser: 'teams:user',
   skinGet: 'skin:get',
   matchCacheGet: 'matchCache:get',
   matchCachePut: 'matchCache:put'
@@ -201,6 +210,9 @@ export interface McsrApi {
     location(): Promise<DataLocation>
     move(toDefault?: boolean): Promise<DataMoveResult | null>
     onMoveProgress(cb: (p: DataMoveProgress) => void): () => void
+  }
+  teams: {
+    user(uuid: string): Promise<TeamsUser | null>
   }
   skins: {
     get(idOrUuid: string, size: number, kind: 'avatar' | 'body'): Promise<string | null>

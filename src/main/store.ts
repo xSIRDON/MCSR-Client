@@ -39,17 +39,20 @@ function normalizeConfig(raw: RawConfig): AppConfig {
     ram: {
       ranked: ramValue(raw.ram?.ranked ?? legacy, DEFAULT_CONFIG.ram.ranked),
       rsg: ramValue(raw.ram?.rsg ?? legacy, DEFAULT_CONFIG.ram.rsg),
-      zsg: ramValue(raw.ram?.zsg ?? legacy, DEFAULT_CONFIG.ram.zsg)
+      zsg: ramValue(raw.ram?.zsg ?? legacy, DEFAULT_CONFIG.ram.zsg),
+      teams: ramValue(raw.ram?.teams, DEFAULT_CONFIG.ram.teams)
     },
     java: {
       ranked: javaValue(raw.java?.ranked),
       rsg: javaValue(raw.java?.rsg),
-      zsg: javaValue(raw.java?.zsg)
+      zsg: javaValue(raw.java?.zsg),
+      teams: javaValue(raw.java?.teams)
     },
     maps: {
       ranked: mapsValue(raw.maps?.ranked, DEFAULT_CONFIG.maps.ranked),
       rsg: mapsValue(raw.maps?.rsg, DEFAULT_CONFIG.maps.rsg),
-      zsg: mapsValue(raw.maps?.zsg, DEFAULT_CONFIG.maps.zsg)
+      zsg: mapsValue(raw.maps?.zsg, DEFAULT_CONFIG.maps.zsg),
+      teams: mapsValue(raw.maps?.teams, DEFAULT_CONFIG.maps.teams)
     },
     seedQueueOverride:
       typeof raw.seedQueueOverride === 'string'

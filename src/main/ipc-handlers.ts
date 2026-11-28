@@ -9,6 +9,7 @@ import { store } from './store'
 import { prismRoot, syncInstalledPrism, syncPrismInstance } from './ipc/prism-settings'
 import { prismSessionActive } from './launcher/prism-instance'
 import { moveDataDir, moveTarget } from './instances/move-data'
+import { teamsUser } from './instances/teams-mod'
 import { killNinjabrain } from './tools/ninjabrain'
 import * as auth from './auth/msmc-auth'
 import * as gmll from './launcher/gmll-adapter'
@@ -112,7 +113,7 @@ export function registerIpc(): void {
   ipcMain.handle(IPC.instExtraOptionsPrompt, () => {
     try {
       const seen = store.getConfig().extraOptionsPromptSeen
-      const checks = (['rsg', 'zsg'] as InstanceId[]).map((id) => ({
+      const checks = (['rsg', 'zsg', 'teams'] as InstanceId[]).map((id) => ({
         id,
         ready: states[id].state === 'ready',
         hasExtraOptions: hasExtraOptions(join(gmll.gameDir(id), 'mods'))
@@ -124,7 +125,7 @@ export function registerIpc(): void {
   })
   ipcMain.handle(IPC.instAddExtraOptions, async (_e, ids: InstanceId[]) => {
     for (const id of ids) {
-      if (id !== 'rsg' && id !== 'zsg') continue
+      if (id === 'ranked') continue
       await installQueue.run(id, () =>
         installInstanceMod(gmll.gameDir(id), id, EXTRA_OPTIONS_MOD, 'extra-options')
       )
@@ -292,6 +293,8 @@ export function registerIpc(): void {
     if (res.canceled || res.filePaths.length === 0) return null
     return picked(res.filePaths[0])
   })
+
+  ipcMain.handle(IPC.teamsUser, (_e, uuid: unknown) => teamsUser(uuid))
 
   let moving = false
   ipcMain.handle(IPC.dataLocation, () => ({

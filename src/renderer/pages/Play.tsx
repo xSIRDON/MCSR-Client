@@ -5,10 +5,11 @@ export function Play() {
     <div className="mx-auto max-w-[920px] px-5 py-5">
       <h1 className="mb-4 font-display text-xl text-text">Play</h1>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         <InstanceCard id="ranked" />
         <InstanceCard id="rsg" />
         <InstanceCard id="zsg" />
+        <InstanceCard id="teams" />
       </div>
 
       <p className="mt-4 text-xs text-faint">

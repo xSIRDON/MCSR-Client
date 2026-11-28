@@ -8,7 +8,8 @@ import { launchPrism, prismLaunchSecrets } from '../launcher/prism-adapter'
 import { gameLogReader } from '../launcher/game-log'
 import * as tracker from '../paceman/tracker'
 import { fabricVersionString, PACK_MOD_UPGRADES } from '../instances/mrpack'
-import { brokenJars, upgradeInstalledMods } from '../instances/mods'
+import { brokenJars, listMods, upgradeInstalledMods } from '../instances/mods'
+import { installTeamsMod } from '../instances/teams-mod'
 import { launchNinjabrain, killNinjabrain } from '../tools/ninjabrain'
 import { spawnToolscreenWatcher } from '../tools/toolscreen'
 import { detectJava } from '../system/java'
@@ -56,6 +57,18 @@ async function startCompanions(id: InstanceId, javaw: string | null): Promise<vo
   }
 }
 
+async function updateTeamsMod(gameDir: string): Promise<void> {
+  sendProgress({ instance: 'teams', phase: 'mods', fraction: null, message: 'Checking for an MCSR Teams update…' })
+  try {
+    const { version, updated } = await installTeamsMod(gameDir)
+    if (updated) pushLog('system', `MCSR Teams updated to ${version}.`)
+  } catch (e) {
+    const installed = listMods(join(gameDir, 'mods')).some((m) => m.enabled && m.name.toLowerCase() === 'mcsrteams')
+    if (!installed) throw e
+    pushLog('system', `MCSR Teams update check failed, launching the installed version. ${e instanceof Error ? e.message : e}`)
+  }
+}
+
 export async function launchInstance(id: InstanceId, opts?: LaunchOptions): Promise<void> {
   const token = auth.getLaunchToken()
   if (!token) throw new Error('Sign in with Microsoft before launching.')
@@ -90,6 +103,7 @@ export async function launchInstance(id: InstanceId, opts?: LaunchOptions): Prom
   const index = await getIndex()
   const fabric = fabricVersionString(index)
   await ensureInstanceExtras(id, gmll.gameDir(id))
+  if (id === 'teams') await updateTeamsMod(gmll.gameDir(id))
   setState(id, { state: 'launching' })
   sendProgress({ instance: id, phase: 'launch', fraction: null, message: 'Getting ready to launch…' })
 

@@ -27,9 +27,10 @@ export const useInstances = create<InstancesState>((set, get) => ({
   statuses: {
     ranked: { id: 'ranked', state: 'not-installed' },
     rsg: { id: 'rsg', state: 'not-installed' },
-    zsg: { id: 'zsg', state: 'not-installed' }
+    zsg: { id: 'zsg', state: 'not-installed' },
+    teams: { id: 'teams', state: 'not-installed' }
   },
-  progress: { ranked: null, rsg: null, zsg: null },
+  progress: { ranked: null, rsg: null, zsg: null, teams: null },
   initialized: false,
   installPrompt: null,
 
@@ -42,8 +43,9 @@ export const useInstances = create<InstancesState>((set, get) => ({
     void Promise.all([
       window.mcsr.instances.status('ranked'),
       window.mcsr.instances.status('rsg'),
-      window.mcsr.instances.status('zsg')
-    ]).then(([ranked, rsg, zsg]) => set({ statuses: { ranked, rsg, zsg } }))
+      window.mcsr.instances.status('zsg'),
+      window.mcsr.instances.status('teams')
+    ]).then(([ranked, rsg, zsg, teams]) => set({ statuses: { ranked, rsg, zsg, teams } }))
 
     window.mcsr.instances.onStateChanged((s) =>
       set((prev) => {

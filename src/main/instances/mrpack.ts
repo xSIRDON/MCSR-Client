@@ -17,7 +17,8 @@ export const TRUSTED_DOWNLOAD_HOSTS: ReadonlySet<string> = new Set([
   'github.com',
   'raw.githubusercontent.com',
   'objects.githubusercontent.com',
-  'release-assets.githubusercontent.com'
+  'release-assets.githubusercontent.com',
+  'api.mcsrteams.com'
 ])
 
 export function assertTrustedDownloadUrl(url: string): string {

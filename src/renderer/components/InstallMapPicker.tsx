@@ -55,7 +55,7 @@ export function InstallMapPicker() {
 
   if (!id) return null
 
-  const sources = (['ranked', 'rsg', 'zsg'] as InstanceId[]).filter(
+  const sources = (['ranked', 'rsg', 'zsg', 'teams'] as InstanceId[]).filter(
     (i) => i !== id && ['ready', 'running', 'launching'].includes(statuses[i].state)
   )
 

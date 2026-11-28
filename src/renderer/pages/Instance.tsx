@@ -437,7 +437,7 @@ function ModsCard({ id }: { id: InstanceId }) {
 
   const extraOptionsInstalled = !!mods?.some((m) => m.name.toLowerCase() === 'extra-options')
   const canAddExtraOptions =
-    (id === 'rsg' || id === 'zsg') && !!mods && mods.length > 0 && !extraOptionsInstalled
+    id !== 'ranked' && !!mods && mods.length > 0 && !extraOptionsInstalled
 
   async function addExtraOptions() {
     setAdding(true)

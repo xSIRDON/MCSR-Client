@@ -239,6 +239,10 @@ input[type='checkbox']:disabled {
   border-image-source: url('./assets/buttons/teal.svg');
   color: #062019;
 }
+.pbtn-purple {
+  border-image-source: url('./assets/buttons/purple.svg');
+  color: #120b2e;
+}
 .pbtn:hover:not(:disabled) {
   filter: brightness(1.08);
 }

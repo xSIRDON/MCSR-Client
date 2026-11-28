@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { INSTANCE_IDS, type InstanceId } from '../../shared/types'
 
-const mock = vi.hoisted(() => ({ root: '', installed: new Set<string>(), ram: { ranked: 3072, rsg: 4096, zsg: 6144 }, states: Object.fromEntries(['ranked', 'rsg', 'zsg'].map(id => [id, { state: 'ready' }])) }))
+const mock = vi.hoisted(() => ({ root: '', installed: new Set<string>(), ram: { ranked: 3072, rsg: 4096, zsg: 6144, teams: 5120 }, states: Object.fromEntries(['ranked', 'rsg', 'zsg', 'teams'].map(id => [id, { state: 'ready' }])) }))
 vi.mock('../paths', () => ({ paths: { root: () => mock.root } }))
 vi.mock('../store', () => ({ store: { getConfig: () => ({ ram: mock.ram }) } }))
 vi.mock('../log', () => ({ logFailure: vi.fn() }))
@@ -28,7 +28,7 @@ import * as gmll from '../launcher/gmll-adapter'
 beforeEach(() => {
   mock.root = mkdtempSync(join(tmpdir(), 'prism-migration-'))
   mock.installed = new Set(INSTANCE_IDS)
-  mock.ram = { ranked: 3072, rsg: 4096, zsg: 6144 }
+  mock.ram = { ranked: 3072, rsg: 4096, zsg: 6144, teams: 5120 }
   for (const id of INSTANCE_IDS) {
     mock.states[id].state = 'ready'
     mkdirSync(join(mock.root, 'games', id), { recursive: true })

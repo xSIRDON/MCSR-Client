@@ -11,7 +11,8 @@ import { paths } from '../paths'
 export const states: Record<InstanceId, InstanceStatus> = {
   ranked: { id: 'ranked', state: 'not-installed' },
   rsg: { id: 'rsg', state: 'not-installed' },
-  zsg: { id: 'zsg', state: 'not-installed' }
+  zsg: { id: 'zsg', state: 'not-installed' },
+  teams: { id: 'teams', state: 'not-installed' }
 }
 
 export const BUSY_STATES = ['installing', 'launching', 'running']

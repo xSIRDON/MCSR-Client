@@ -1,11 +1,11 @@
 import { ALL_MAP_IDS } from './maps'
 
-export type InstanceId = 'ranked' | 'rsg' | 'zsg'
+export type InstanceId = 'ranked' | 'rsg' | 'zsg' | 'teams'
 
-export const INSTANCE_IDS = ['ranked', 'rsg', 'zsg'] as const
+export const INSTANCE_IDS = ['ranked', 'rsg', 'zsg', 'teams'] as const
 
 export const SIGN_IN_CANCELLED = 'Sign-in cancelled.'
-export const INSTANCE_LABEL: Record<InstanceId, string> = { ranked: 'Ranked', rsg: 'RSG', zsg: 'ZSG' }
+export const INSTANCE_LABEL: Record<InstanceId, string> = { ranked: 'Ranked', rsg: 'RSG', zsg: 'ZSG', teams: 'Teams' }
 
 export type LogKind = 'log' | 'crash'
 
@@ -17,7 +17,7 @@ export interface LogFile {
 }
 
 export function isInstanceId(value: unknown): value is InstanceId {
-  return value === 'ranked' || value === 'rsg' || value === 'zsg'
+  return value === 'ranked' || value === 'rsg' || value === 'zsg' || value === 'teams'
 }
 
 export interface Profile {
@@ -104,9 +104,9 @@ export interface GcSessionReport {
 export const SAVED_KEY_MASK = '••••••••••••••••'
 
 export const DEFAULT_CONFIG: AppConfig = {
-  ram: { ranked: 3072, rsg: 3072, zsg: 3072 },
-  java: { ranked: null, rsg: null, zsg: null },
-  maps: { ranked: [...ALL_MAP_IDS], rsg: [...ALL_MAP_IDS], zsg: [...ALL_MAP_IDS] },
+  ram: { ranked: 3072, rsg: 3072, zsg: 3072, teams: 3072 },
+  java: { ranked: null, rsg: null, zsg: null, teams: null },
+  maps: { ranked: [...ALL_MAP_IDS], rsg: [...ALL_MAP_IDS], zsg: [...ALL_MAP_IDS], teams: [] },
   seedQueueOverride: null,
   pacemanName: null,
   ninjabrain: true,

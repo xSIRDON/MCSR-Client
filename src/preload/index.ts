@@ -113,6 +113,9 @@ const api: McsrApi = {
     move: (toDefault?: boolean) => ipcRenderer.invoke(IPC.dataMove, toDefault === true),
     onMoveProgress: (cb: (p: DataMoveProgress) => void) => subscribe<DataMoveProgress>(IPC.dataMoveProgress, cb)
   },
+  teams: {
+    user: (uuid: string) => ipcRenderer.invoke(IPC.teamsUser, uuid)
+  },
   skins: {
     get: (idOrUuid: string, size: number, kind: 'avatar' | 'body') =>
       ipcRenderer.invoke(IPC.skinGet, idOrUuid, size, kind)

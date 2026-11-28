@@ -18,12 +18,14 @@ MCSR Client is built to keep your runs legal under the [Minecraft speedrunning r
 | Rule | What the client does |
 | --- | --- |
 | **A.1.1** allowed launcher | The game is launched by stock Prism Launcher (A.1.1.c), unmodified and checked against its official release hash. |
-| **A.8.5** legal mods | Instances are installed with the MCSR Ranked pack and the legal RSG and ZSG mod sets only. |
+| **A.8.5** legal mods | Ranked, RSG and ZSG are installed with the MCSR Ranked pack and the legal RSG and ZSG mod sets only. |
 | **A.8.15** Hermes data | Only the paceman tracker reads it, and it is allowed by name. |
 | **A.8.16** DLL injection | Only Toolscreen is injected, and it is whitelisted. |
 | **A.8.18** debug flags | None are used. |
 | **A.8.19** Java agents | None are used. The game runs on plain Java 21 with ZGC. |
-| **A.9.1** multiple instances | Ranked, RSG and ZSG each have their own game folder. |
+| **A.9.1** multiple instances | Ranked, RSG, ZSG and Teams each have their own game folder. |
+
+The Teams instance is for the [MCSR Teams](https://mcsrteams.com) ladder and adds its mod, which is not on the legal mods list, so don't submit speedrun.com runs from it.
 
 If you add mods yourself, such as a SeedQueue beta jar, check that they are on the
 [legal mods list](https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods) before submitting a run.
@@ -35,6 +37,7 @@ If you add mods yourself, such as a SeedQueue beta jar, check that they are on t
 - Ranked: the MCSR Ranked pack, with the ranked mod pulled from Modrinth so it stays current.
 - RSG: the legal mod set without the ranked mod, plus SeedQueue with a wall already set up.
 - ZSG: the RSG set with FSG added.
+- Teams: the RSG set with the [MCSR Teams](https://mcsrteams.com) mod, for Swap and Co-op Race. The mod is updated before each launch.
 - Downloads Minecraft, Fabric and Java on first launch, then starts the game through an unmodified
   copy of Prism Launcher running in the background. Your existing instances are used as they are.
 - Runs the game on Java 21 with ZGC, since Java 8's GC pauses freeze the SeedQueue wall.

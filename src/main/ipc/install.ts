@@ -15,6 +15,7 @@ import {
 import { writeRankedConfigs, writeRsgConfigs } from '../instances/configs'
 import { syncMaps } from '../instances/maps'
 import { installModJar, pruneSupersededMods } from '../instances/mods'
+import { installTeamsMod } from '../instances/teams-mod'
 import { copyInstanceSettings, resolveGameDir } from '../instances/copy-instance'
 import { formatBytes, type CopyProgress } from '../instances/copy-tree'
 import { setupNinjabrain } from '../tools/ninjabrain'
@@ -27,8 +28,8 @@ import { BUSY_STATES, sendProgress, setState, states, writeInstalledVersion } fr
 import { getIndex } from './pack-index'
 import { prismRoot, syncPrismInstance } from './prism-settings'
 
-const syncQueue = createKeyedQueue<InstanceId>(['ranked', 'rsg', 'zsg'])
-export const installQueue = createKeyedQueue<InstanceId>(['ranked', 'rsg', 'zsg'])
+const syncQueue = createKeyedQueue<InstanceId>(['ranked', 'rsg', 'zsg', 'teams'])
+export const installQueue = createKeyedQueue<InstanceId>(['ranked', 'rsg', 'zsg', 'teams'])
 
 export { getIndex, refreshIndex } from './pack-index'
 
@@ -178,7 +179,7 @@ async function doInstallInstance(
 
     sendProgress({ instance: id, phase: 'mods', fraction: 0, message: 'Installing mods…' })
     const packPaths = await installPackFiles(index, gameDir, {
-      excludePrefixes: id === 'rsg' || id === 'zsg' ? RSG_EXCLUDE_PREFIXES : latestRanked ? ['mcsrranked'] : [],
+      excludePrefixes: id !== 'ranked' ? RSG_EXCLUDE_PREFIXES : latestRanked ? ['mcsrranked'] : [],
       upgrades: id === 'ranked' ? [] : PACK_MOD_UPGRADES,
       seedQueueOverride: store.getConfig().seedQueueOverride,
       onProgress: (done, total, label) =>
@@ -197,7 +198,7 @@ async function doInstallInstance(
     if (id === 'ranked') writeRankedConfigs(gameDir)
     else writeRsgConfigs(gameDir)
 
-    if (id === 'rsg' || id === 'zsg') {
+    if (id !== 'ranked') {
       try {
         await installInstanceMod(gameDir, id, EXTRA_OPTIONS_MOD, 'extra-options')
       } catch (e) {
@@ -210,6 +211,11 @@ async function doInstallInstance(
       } catch (e) {
         pushLog('system', `FSG mod install skipped: ${e instanceof Error ? e.message : e}`)
       }
+    }
+    if (id === 'teams') {
+      sendProgress({ instance: id, phase: 'mods', fraction: null, message: 'Installing MCSR Teams…' })
+      const teams = await installTeamsMod(gameDir)
+      pushLog('system', `MCSR Teams ${teams.version} installed.`)
     }
 
     await ensureInstanceExtras(id, gameDir)

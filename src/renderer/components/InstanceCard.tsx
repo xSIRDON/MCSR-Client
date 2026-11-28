@@ -31,10 +31,16 @@ const META: Record<InstanceId, Meta> = {
     tagline: 'The RSG mods plus FSG for filtered seeds.',
     accent: '#4fd6b0',
     mods: 'SeedQueue · SpeedRunIGT · FSG'
+  },
+  teams: {
+    title: 'Teams',
+    tagline: 'Swap and Co-op Race on the MCSR Teams ladder.',
+    accent: '#8b7bf5',
+    mods: 'MCSR Teams · SpeedRunIGT · Sodium'
   }
 }
 
-const TONE: Record<InstanceId, string> = { ranked: 'gold', rsg: 'blue', zsg: 'teal' }
+const TONE: Record<InstanceId, string> = { ranked: 'gold', rsg: 'blue', zsg: 'teal', teams: 'purple' }
 
 const STATE_LABEL: Record<string, string> = {
   running: 'Running',
