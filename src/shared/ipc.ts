@@ -109,6 +109,7 @@ export const IPC = {
   dataMove: 'data:move',
   dataMoveProgress: 'data:moveProgress',
   teamsUser: 'teams:user',
+  pacemanGet: 'paceman:get',
   skinGet: 'skin:get',
   matchCacheGet: 'matchCache:get',
   matchCachePut: 'matchCache:put'
@@ -213,6 +214,9 @@ export interface McsrApi {
   }
   teams: {
     user(uuid: string): Promise<TeamsUser | null>
+  }
+  net: {
+    paceman(url: string): Promise<{ ok: boolean; status: number; body: string }>
   }
   skins: {
     get(idOrUuid: string, size: number, kind: 'avatar' | 'body'): Promise<string | null>

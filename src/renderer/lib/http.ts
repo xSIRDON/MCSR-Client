@@ -28,6 +28,10 @@ export function politeFetch(url: string): Promise<Resp> {
   return run as Promise<Resp>
 }
 
-export function plainFetch(url: string): Promise<Resp> {
+export async function plainFetch(url: string): Promise<Resp> {
+  if (url.startsWith('https://paceman.gg/')) {
+    const res = await window.mcsr.net.paceman(url)
+    return { ok: res.ok, status: res.status, json: async () => JSON.parse(res.body) as unknown }
+  }
   return fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(TIMEOUT_MS) })
 }

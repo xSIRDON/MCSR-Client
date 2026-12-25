@@ -295,6 +295,12 @@ export function registerIpc(): void {
   })
 
   ipcMain.handle(IPC.teamsUser, (_e, uuid: unknown) => teamsUser(uuid))
+  ipcMain.handle(IPC.pacemanGet, async (_e, raw: unknown) => {
+    const url = new URL(String(raw))
+    if (url.protocol !== 'https:' || url.hostname !== 'paceman.gg') throw new Error('Only paceman.gg requests are allowed here.')
+    const res = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(15_000) })
+    return { ok: res.ok, status: res.status, body: await res.text() }
+  })
 
   let moving = false
   ipcMain.handle(IPC.dataLocation, () => ({

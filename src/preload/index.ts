@@ -116,6 +116,9 @@ const api: McsrApi = {
   teams: {
     user: (uuid: string) => ipcRenderer.invoke(IPC.teamsUser, uuid)
   },
+  net: {
+    paceman: (url: string) => ipcRenderer.invoke(IPC.pacemanGet, url)
+  },
   skins: {
     get: (idOrUuid: string, size: number, kind: 'avatar' | 'body') =>
       ipcRenderer.invoke(IPC.skinGet, idOrUuid, size, kind)
