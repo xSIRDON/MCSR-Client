@@ -25,7 +25,7 @@ export function prismRunning(pid: number): boolean {
   try {
     const out = execFileSync(system32('tasklist.exe'), ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], {
       windowsHide: true,
-      timeout: 5000,
+      timeout: 20_000,
       encoding: 'utf8'
     })
     return out.toLowerCase().startsWith('"prismlauncher.exe"')
