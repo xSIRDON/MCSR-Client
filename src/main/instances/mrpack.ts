@@ -18,7 +18,8 @@ export const TRUSTED_DOWNLOAD_HOSTS: ReadonlySet<string> = new Set([
   'raw.githubusercontent.com',
   'objects.githubusercontent.com',
   'release-assets.githubusercontent.com',
-  'api.mcsrteams.com'
+  'api.mcsrteams.com',
+  'piston-data.mojang.com'
 ])
 
 export function assertTrustedDownloadUrl(url: string): string {
@@ -175,6 +176,13 @@ async function fetchWithRetry(fetchBuffer: FetchBuffer, url: string, tries: numb
       await new Promise((r) => setTimeout(r, delayMs * attempt))
     }
   }
+}
+
+export async function downloadVerified(url: string, hashes: PackFile['hashes'], retryDelayMs = 2000): Promise<Buffer> {
+  assertTrustedDownloadUrl(url)
+  const buf = await fetchWithRetry(nodeFetchBuffer, url, 3, retryDelayMs)
+  verifyBuffer(buf, hashes)
+  return buf
 }
 
 function alreadyInstalled(dest: string, hashes: PackFile['hashes']): boolean {

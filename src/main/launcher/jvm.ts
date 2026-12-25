@@ -45,7 +45,7 @@ export function withRam(args: readonly string[], ramMb: number): string[] {
 }
 
 export interface RuntimeManifest {
-  files: Record<string, { type: string; downloads?: { raw?: { size: number } } }>
+  files: Record<string, { type: string; downloads?: { raw?: { size: number; sha1?: string; url?: string } } }>
 }
 
 export function missingRuntimeFiles(manifest: RuntimeManifest, dir: string): string[] {

@@ -3,13 +3,15 @@ import { init, config, downloader, handler, Instance } from 'gmll'
 import installWorkerPath from './install-worker?modulePath'
 import type { WorkerMessage } from './install-worker'
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync } from 'node:fs'
 import { release } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { paths } from '../paths'
 import { store } from '../store'
 import { parseJavaVersion } from '../system/java'
 import { removeLinkIfPresent } from './links'
+import { downloadVerified, writeAtomic } from '../instances/mrpack'
+import { logFailure } from '../log'
 import { verifySevenZip } from './seven-zip-pin'
 import {
   MANAGED_RUNTIME,
@@ -119,18 +121,50 @@ async function provisionManagedJava(id?: InstanceId): Promise<string | null> {
   if (!manifestFile.exists()) return null
   const manifest = manifestFile.toJSON<RuntimeManifest>()
   const dir = config.getRuntimes().getDir(MANAGED_RUNTIME).sysPath()
-  if (missingRuntimeFiles(manifest, dir).length > 0) {
-    emit({
-      instance: id ?? activePhaseInstance,
-      phase: 'java',
-      fraction: null,
-      message: 'Downloading Java 21…'
-    })
-    await downloader.runtime(MANAGED_RUNTIME)
-    if (missingRuntimeFiles(manifest, dir).length > 0) return null
-  }
   const javaw = handler.getJavaPath(MANAGED_RUNTIME)
+  const missing = missingRuntimeFiles(manifest, dir)
+  if (missing.length > 0) {
+    const installed = javaw.exists() && (await probeJvm(javaw.sysPath(), [])).ok
+    try {
+      await repairRuntime(manifest, dir, missing, id ?? activePhaseInstance, installed)
+    } catch (e) {
+      if (!installed) throw e
+      logFailure('Java 21 update skipped, using the installed copy', e)
+    }
+    if (!installed && missingRuntimeFiles(manifest, dir).length > 0) return null
+  }
   return javaw.exists() ? javaw.sysPath() : null
+}
+
+async function repairRuntime(
+  manifest: RuntimeManifest,
+  dir: string,
+  files: string[],
+  instance: InstanceId,
+  update: boolean
+): Promise<void> {
+  const total = files.reduce((n, rel) => n + (manifest.files[rel]?.downloads?.raw?.size ?? 0), 0)
+  let done = 0
+  for (const rel of files) {
+    const raw = manifest.files[rel]?.downloads?.raw
+    if (!raw?.url || !raw.sha1) throw new Error(`Java 21 file list has no download for ${rel}`)
+    emit({
+      instance,
+      phase: 'java',
+      fraction: total > 0 ? done / total : null,
+      message: update ? 'Updating Java 21…' : 'Downloading Java 21…'
+    })
+    const buf = await downloadVerified(raw.url, { sha1: raw.sha1 })
+    const dest = join(dir, ...rel.split('/'))
+    mkdirSync(dirname(dest), { recursive: true })
+    try {
+      writeAtomic(dest, buf)
+    } catch (e) {
+      rmSync(`${dest}.part`, { force: true })
+      throw e
+    }
+    done += raw.size
+  }
 }
 
 export function managedJavaOnDisk(): boolean {
