@@ -57,6 +57,9 @@ function createWindow(): void {
   })
 
   win.on('ready-to-show', () => win.show())
+  win.webContents.on('render-process-gone', (_e, details) => {
+    if (details.reason !== 'clean-exit' && !win.isDestroyed()) win.webContents.reload()
+  })
 
   win.on('session-end', skipInstallOnQuit)
 
